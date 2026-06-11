@@ -1,0 +1,39 @@
+#!/usr/bin/env php
+<?php
+
+$args = $_SERVER['argv'];
+
+if (isset($args[1]) && $args[1] === 'serve') {
+    $host = '127.0.0.1';
+    $port = '8000';
+    
+    foreach ($args as $arg) {
+        if (str_starts_with($arg, '--port=')) {
+            $port = substr($arg, 7);
+        }
+        if (str_starts_with($arg, '--host=')) {
+            $host = substr($arg, 7);
+        }
+        // Support standard CLI parameter syntax
+        if (str_starts_with($arg, '--port')) {
+            $parts = explode('=', $arg);
+            if (isset($parts[1])) $port = $parts[1];
+        }
+    }
+    
+    echo "\nStarting Laravel development server: http://$host:$port/\n";
+    echo "Document root: " . __DIR__ . "/public\n";
+    echo "Press Ctrl+C to stop.\n\n";
+    
+    passthru("php -S $host:$port -t public");
+    exit(0);
+}
+
+// Fallback response for other console commands
+echo "\n=========================================\n";
+echo "Laravel Mock Artisan console runner\n";
+echo "=========================================\n";
+echo "Usage: \n";
+echo "  php artisan serve         - Starts the server on http://127.0.0.1:8000\n";
+echo "  php artisan serve --port=8080\n\n";
+exit(0);
